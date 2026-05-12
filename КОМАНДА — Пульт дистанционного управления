@@ -1,0 +1,65 @@
+#include <iostream>
+using namespace std;
+
+class TV {
+
+public:
+    void on() {
+        cout << "TV ON" << endl;
+    }
+};
+
+class Command {
+public:
+    virtual void execute() = 0;
+};
+
+class TVOnCommand : public Command {
+
+private:
+    TV* tv;
+
+public:
+
+    TVOnCommand(TV* t) {
+        tv = t;
+    }
+
+    void execute() override {
+        tv->on();
+    }
+};
+
+class Remote {
+
+private:
+    Command* command;
+
+public:
+
+    void setCommand(Command* c) {
+        command = c;
+    }
+
+    void pressButton() {
+        command->execute();
+    }
+};
+
+int main() {
+
+    TV tv;
+
+    Command* cmd =
+        new TVOnCommand(&tv);
+
+    Remote remote;
+
+    remote.setCommand(cmd);
+
+    remote.pressButton();
+
+    delete cmd;
+
+    return 0;
+}
